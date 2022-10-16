@@ -2,7 +2,16 @@
 ### 강의 소개
 
 ## 섹션 1. 데이터 접근 기술 - 시작
+- SQLMapper
+  - JdbcTemplate 
+  - MyBatis
+- ORM 관련기술
+  - JPA, Hibernate
+  - 스프링데이터 JPA 
+  - Querydsl
+
 ### 데이터 접근 기술 진행 방식 소개
+
 ### 프로젝트 설정과 메모리 저장소
 
 ### 프로젝트 구조 설명1 - 기본
