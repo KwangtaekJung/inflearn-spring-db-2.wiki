@@ -159,7 +159,9 @@
     - 인터페이스에 @Transactional 적용 가능하나 권장하지 않는 방식이다. 
     - AOP가 적용되지 않는 경우가 있기 때문에 가급적 구체 클래스에 사용하는 것이 좋다.
 - 상속 관계에서 @Transactional 동작은?
-  - 
+  - Java Annotation은 기본적으로 상속되지 않는다.
+  - Meta Annotation인 @Inherited을 붙이면 Annotation을 상속할 수 있다.
+    - @Transactional에는 기본적으로 @Inherited가 설정되어 있다.
 
 ### 트랜잭션 AOP 주의 사항 - 프록시 내부 호출1
 - ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/59be7b5b-04f0-4aa0-9d1d-bc516d3acc80)
