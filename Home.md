@@ -198,6 +198,18 @@
       - 데이터베이스에 따라 읽기 전용 트랜잭션의 경우 읽기만 하면 되므로, 내부에서 성능 최적화가 발생한다.
 
 ### 예외와 트랜잭션 커밋, 롤백 - 기본
+- 기본적인 스프링 트랜잭션 AOP는 completing 이라고 로그에 남겨서 commit 되었는지 rollback 되었는지 구분할 수 없다.
+- 다음 설정을 추가해보자.
+```
+logging.level.org.springframework.transaction.interceptor=TRACE
+logging.level.org.springframework.jdbc.datasource.DataSourceTransactionManager=DEBUG
+#JPA log
+logging.level.org.springframework.orm.jpa.JpaTransactionManager=DEBUG  # <==========
+logging.level.org.hibernate.resource.transaction=DEBUG
+
+# JPA SQL
+logging.level.org.hibernate.SQL=DEBUG
+```
 
 ### 예외와 트랜잭션 커밋, 롤백 - 활용
 
