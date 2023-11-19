@@ -162,7 +162,36 @@
   - Java Annotation은 기본적으로 상속되지 않는다.
   - Meta Annotation인 @Inherited을 붙이면 Annotation을 상속할 수 있다.
     - @Transactional에는 기본적으로 @Inherited가 설정되어 있다.
+```
+public class AnnotationInheritTest {
 
+    @Test
+    void annotationInheritTest() {
+        Annotation[] annotations = Parent.class.getAnnotations();
+        for (Annotation annotation : annotations) {
+            System.out.println("Parent: " + annotation.annotationType());
+        }
+        Annotation[] annotations1 = SubClass.class.getAnnotations();
+        for (Annotation annotation : annotations1) {
+            System.out.println("SubClass: " + annotation.annotationType());
+        }
+
+    }
+
+    @MyAnnotation
+    static class Parent {
+    }
+
+    static class SubClass extends Parent {
+    }
+}
+```
+```
+@Inherited
+@Retention(RetentionPolicy.RUNTIME)
+public @interface MyAnnotation {
+}
+```
 ### 트랜잭션 AOP 주의 사항 - 프록시 내부 호출1
 - ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/59be7b5b-04f0-4aa0-9d1d-bc516d3acc80)
 - ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/15c2169d-2130-4b63-82f3-d2f13bd1a5c2)
