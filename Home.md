@@ -238,6 +238,12 @@ logging.level.org.hibernate.SQL=DEBUG
 ### 스프링 트랜잭션 전파5 - 외부 롤백
 
 ### 스프링 트랜잭션 전파6 - 내부 롤백
+- Inner Transaction
+  - Participating in existing transaction
+  - Participating transaction failed - marking existing transaction as rollbackonly
+- Outer Transaction
+  - Global transaction is marked as rollback-only but transactional code requested commit
+  - UnexpectedRollbackException
 
 ### 스프링 트랜잭션 전파7 - REQUIRES_NEW
 
