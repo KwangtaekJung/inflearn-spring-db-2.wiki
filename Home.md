@@ -319,13 +319,14 @@ logging.level.org.hibernate.SQL=DEBUG
 ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/2d520d65-13fb-4972-a790-e1486fef539d)
 - 클라이언트 A는 LogRepository로 부터 넘어온 Runtime Exception을 받게 된다.
   - MemberService도 Runtime Exception을 받으므로 물리 트랙잭션으로 롤백 요청을 하게 된다. 
-  - 이미 롤백 상황이기에 LogRepository에서 rollbackOnly 설정을 참고하지 않는다.
+  - 이미 롤백 상황이기에 LogRepository에서 마킹한 rollbackOnly 설정을 참고하지 않는다.
 
 ### 트랜잭션 전파 활용6 - 복구 REQUIRED
 ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/7d2a6d20-d81c-4ebb-b84c-1a3c7950bb38)
 - 클라이언트 A는 UnexpectedRollbackException을 받게 된다.
 
 ### 트랜잭션 전파 활용7 - 복구 REQUIRES_NEW
+![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/ca1c9c5a-b0f2-4896-b282-0557725d6408)
 
 ### 정리
 
