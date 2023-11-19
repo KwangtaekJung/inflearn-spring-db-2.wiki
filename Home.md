@@ -135,7 +135,7 @@
 ### 스프링 트랜잭션 소개
 - Spring 트랙잭션 추상화 
 - PlatformTransactionManager
-  - JdbcTransactionManager
+  - DataSourceTransactionManager ==> JdbcTransactionManager
   - JpaTransactionmanager
   - HibernateTransactionmanager
 
@@ -218,9 +218,18 @@ logging.level.org.hibernate.SQL=DEBUG
 ## 섹션 10. 스프링 트랜잭션 전파1 - 기본
 ### 스프링 트랜잭션 전파1 - 커밋, 롤백
 
-### 스프링 트랜잭션 전파2 - 트랜잭션 두 번 사용
+### 스프링 트랜잭션 전파2 - 트랜잭션 각각 두 번 사용
 
 ### 스프링 트랜잭션 전파3 - 전파 기본
+- ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/96cdb54e-dafe-43fe-8a1d-8e9b8fd1a08f)
+- 스프링은 외부 트랜잭션과 내부 트랜잭션을 묶어서 하나의 트랜잭션으로 만들어준다.
+- ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/69b6a98d-6eb7-43e8-aeed-35d6b0fa0e80)
+- 스프링은 이해를 돕기 위해 논리 트랜잭션과 물리 트랜잭션이라는 개념으로 나눈다.
+- 원칙
+  - 모든 논리 트랜잭션이 커밋되어야 물리 트랜잭션이 커밋된다.
+  - 하나의 논리 트랜잭션이라도 롤백되면 물리 트랜잭션은 롤백된다.
+
+
 
 ### 스프링 트랜잭션 전파4 - 전파 예제
 
