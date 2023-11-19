@@ -175,7 +175,7 @@
 - 초기화 코드(@PostConstruct)에 @Transactional을 함께 사용하면 트랙잭션이 적용되지 않는다.
   - 초기화 코드가 먼저 호출되고, 그 다음에 트랙잭션 AOP가 적용되기 때문에 초기화 코드 수행 시점에는 트랜잭션이 적용되지 않는다.
   - 해결 방안
-    - ApplicationReadyEvent 이벤트 사 
+    - ApplicationReadyEvent 이벤트 사용한다. 
 ### 트랜잭션 옵션 소개
 
 ### 예외와 트랜잭션 커밋, 롤백 - 기본
