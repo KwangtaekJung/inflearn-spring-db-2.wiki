@@ -229,9 +229,11 @@ logging.level.org.hibernate.SQL=DEBUG
   - 모든 논리 트랜잭션이 커밋되어야 물리 트랜잭션이 커밋된다.
   - 하나의 논리 트랜잭션이라도 롤백되면 물리 트랜잭션은 롤백된다.
 
-
-
 ### 스프링 트랜잭션 전파4 - 전파 예제
+- 스프링은 어떻게 외부/내부 트랜잭션을 묶어서 동작하게 할까?
+  - inner에서 txManager.getTransaction() 하면 outer에서 생성한 txManager를 가져오게 된다. (inner.isNewTransaction()으로 확인 가능함.)
+  - 결국 txManager는 1개인 셈인데 어떻게 commit을 2번 할 수 있을까?  `==> 외부에 참여한 내부 트랜잭션에서는 commit이 발생하지 않는다.`
+![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/1796ffae-f8bf-4cb4-bd9c-add94ead1fd8)
 
 ### 스프링 트랜잭션 전파5 - 외부 롤백
 
