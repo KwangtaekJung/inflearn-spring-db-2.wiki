@@ -244,10 +244,31 @@ logging.level.org.hibernate.SQL=DEBUG
 - Outer Transaction
   - Global transaction is marked as rollback-only but transactional code requested commit
   - UnexpectedRollbackException
+![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/40f6b848-2866-46ef-a985-6ce70de97338)
+
 
 ### 스프링 트랜잭션 전파7 - REQUIRES_NEW
+![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/65d2031a-149d-4639-baba-756edaefe25b)
+![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/7db12580-8f33-4333-b6f2-0665e06a387d)
 
 ### 스프링 트랜잭션 전파8 - 다양한 전파 옵션
+- REQUIRED
+- REQUIRES_NEW
+- SUPPORT
+  - 기존 트랜잭션 없으면, 없는 대로 진행하고 있으면 참여한다.
+- NOT_SUPPORT
+- MANDATORY
+  - 의무 사항으로 기존 트랜잭션이 없으면 예외가 발생한다.
+- NEVER
+- NESTED
+  - 기존 트랜잭션 없음: 새로운 트랜잭션을 생성한다.
+  - 기존 트랜잭션 있음: 중첩 트랜잭션을 만든다.
+    - 중첩 트랜잭션은 외부 트랜잭션의 영향을 받지만, 중첩 트랜잭션은 외부에 영향을 주지 않는다.
+    - 중첩 트랜잭션이 롤백 되어도 외부 트랜잭션은 커밋할 수 있다.
+    - 외부 트랜잭션이 롤백 되면 중첩 트랜잭션도 함께 롤백된다.
+  - 참고
+    - JDBC savepoint 기능을 사용한다. DB 드라이버에서 해당 기능을 지원하는지 확인이 필요하다.
+    - 중첩 트랜잭션은 JPA에서는 사용할 수 없다
 
 ### 정리
 
