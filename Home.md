@@ -131,13 +131,31 @@
 
 ## 섹션 9. 스프링 트랜잭션 이해
 ### 스프링 트랜잭션 소개
-- 트랙잭션 추상화 (PlatformTransactionManager)
+- Spring 트랙잭션 추상화 
+- PlatformTransactionManager
+  - JdbcTransactionManager
+  - JpaTransactionmanager
+  - HibernateTransactionmanager
 
 ### 프로젝트 생성
+- Spring Data Jpa
+- H2 Database
+- Lombok
 
 ### 트랜잭션 적용 확인
+- TransactionSynchronizationManager.isActualTransactionActive()
+- TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+- AopUtils.isAopProxy()
 
 ### 트랜잭션 적용 위치
+- 우선 순위 규칙
+- 클래스에 적용하면 메서드는 자동 적용
+- 인터페이스에 @Transactional 적용
+  - 1.클래스의 메서드
+  - 2.클래스의 타입
+  - 3.인터페이스의 메서드
+  - 4.인터페이스의 타입
+  - 권장하지 않는 방식이다. AOP가 적용되지 않는 경우가 있기 때문에 가급적 구체 클래스에 사용하는 것이 좋다.
 
 ### 트랜잭션 AOP 주의 사항 - 프록시 내부 호출1
 
