@@ -1,4 +1,6 @@
 ## [Wiki Home](https://github.com/KwangtaekJung/KwangtaekJung.github.io/wiki)
+- 강의: https://www.inflearn.com/course/%EC%8A%A4%ED%94%84%EB%A7%81-db-2/dashboard
+- 강사: 김영한
 
 ## 섹션 0. 강의 소개
 ### 강의 소개
@@ -158,11 +160,22 @@
   - 권장하지 않는 방식이다. AOP가 적용되지 않는 경우가 있기 때문에 가급적 구체 클래스에 사용하는 것이 좋다.
 
 ### 트랜잭션 AOP 주의 사항 - 프록시 내부 호출1
+- ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/59be7b5b-04f0-4aa0-9d1d-bc516d3acc80)
+- ![image](https://github.com/KwangtaekJung/inflearn-spring-db-2/assets/78452555/15c2169d-2130-4b63-82f3-d2f13bd1a5c2)
+  - @Transactional를 사용하는 트랙잭션 AOP는 프록시를 사용하고 프록시를 사용하면 메서드 내부 호출에 대해서 AOP Proxy를 적용할 수 없다.
 
 ### 트랜잭션 AOP 주의 사항 - 프록시 내부 호출2
+- 프록시 방식의 AOP 한계를 해결하는 방법
+  - 별도 클래스로 분리한다.
+  - ??
 
 ### 트랜잭션 AOP 주의 사항 - 초기화 시점
-
+- 우선 스프링 빈의 이벤트 라이프 사이클은 다음과 같다.
+  - 스프링 컨테이너 생성 → 스프링 빈 생성 → 의존 관계 주입 → 초기화 콜백(@PostConstruct) → 사용 → 소멸전 콜백(@PreDestroy) → 스프링 종료
+- 초기화 코드(@PostConstruct)에 @Transactional을 함께 사용하면 트랙잭션이 적용되지 않는다.
+  - 초기화 코드가 먼저 호출되고, 그 다음에 트랙잭션 AOP가 적용되기 때문에 초기화 코드 수행 시점에는 트랜잭션이 적용되지 않는다.
+  - 해결 방안
+    - ApplicationReadyEvent 이벤트 사 
 ### 트랜잭션 옵션 소개
 
 ### 예외와 트랜잭션 커밋, 롤백 - 기본
