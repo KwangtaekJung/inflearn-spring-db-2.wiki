@@ -241,7 +241,9 @@ logging.level.org.springframework.orm.jpa.JpaTransactionManager=DEBUG  # <======
 logging.level.org.hibernate.resource.transaction=DEBUG
 
 # JPA SQL
-logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.SQL=DEBUG  # <=== 하이버네이트가 생성하고 실행하는 SQL을 확인할 수 있다.
+logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE  # <=== SQL에 바인딩되는 파라미터를 확인할 수 있다.
+spring.jpa.show-sql=true  # System.out 콘솔을 통해 SQL이 출력되므로 권장하지 않는다. 이전 설정은 logger로 통해 출력되는 방식이었기에 이 설정을 켜면 로그가 중복 출력되는 것도 문제임.
 ```
 
 ### 예외와 트랜잭션 커밋, 롤백 - 활용
